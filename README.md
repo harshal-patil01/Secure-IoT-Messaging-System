@@ -1,76 +1,89 @@
 # 🔐 Secure IoT Messaging System using MQTT & Hybrid Cryptography
 
-A secure end-to-end encrypted IoT messaging system developed using **Java**, **Spring Boot**, **MQTT (HiveMQ)**, and **Hybrid Cryptography (RSA + AES)**. The project enables secure real-time communication between IoT devices by combining the speed of AES encryption with the secure key exchange provided by RSA.
+<p align="center">
+
+![Java](https://img.shields.io/badge/Java-17-red?style=for-the-badge&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![MQTT](https://img.shields.io/badge/MQTT-HiveMQ-blue?style=for-the-badge)
+![RSA](https://img.shields.io/badge/RSA-Encryption-orange?style=for-the-badge)
+![AES-256](https://img.shields.io/badge/AES-256-purple?style=for-the-badge)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+
+</p>
 
 ---
 
-## 🚀 Project Overview
+## 📖 Overview
 
-This project was developed to address the security challenges of IoT communication over MQTT. It ensures that messages exchanged between the publisher and subscriber remain confidential and protected from unauthorized access.
+Secure IoT Messaging System is a Java-based application that enables **secure end-to-end communication** between IoT devices using **MQTT (HiveMQ)** and **Hybrid Cryptography (RSA + AES)**.
 
-The application follows a **hybrid encryption approach**, where:
-
-- RSA securely exchanges the AES encryption key.
-- AES encrypts the actual message payload.
-- MQTT (HiveMQ Broker) enables lightweight real-time message transmission.
-- The subscriber decrypts the received message securely using the exchanged AES key.
+The system encrypts message data using **AES**, securely exchanges the encryption key using **RSA**, and transmits encrypted payloads through an MQTT broker, ensuring confidentiality and secure real-time communication between publisher and subscriber applications.
 
 ---
 
-## ✨ Features
+## ✨ Key Features
 
 - 🔐 End-to-End Encrypted Communication
-- 🔑 Hybrid RSA-AES Cryptography
-- 📡 MQTT Publish/Subscribe Messaging
-- ⚡ Secure Real-Time Communication
-- ☕ Java-based Publisher & Subscriber
-- 🌐 Spring Boot Integration
-- 📦 Maven Build Management
-- 🛡️ Secure Key Exchange
+- 🔑 Hybrid RSA + AES Encryption
+- 📡 MQTT Publish/Subscribe Architecture
+- ⚡ Secure Real-Time Message Transmission
+- ☕ Java & Spring Boot Implementation
+- 📦 Maven-based Project
+- 🛡️ Secure AES Key Exchange using RSA
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|-----------|--------------|
+| Language | Java |
+| Framework | Spring Boot |
+| Messaging | MQTT (HiveMQ) |
+| Cryptography | RSA, AES |
+| Build Tool | Maven |
+| Version Control | Git & GitHub |
 
 ---
 
 ## 🏗️ System Architecture
 
 ```text
-                +------------------+
-                |    Publisher     |
-                +------------------+
-                         |
-          Generate AES Session Key
-                         |
-             Encrypt AES Key (RSA)
-                         |
-          Encrypt Message (AES-256)
-                         |
-                  Publish via MQTT
-                         |
-                  HiveMQ Broker
-                         |
-                 Receive MQTT Message
-                         |
-          Decrypt AES Key (RSA)
-                         |
-           Decrypt Message (AES)
-                         |
-                +------------------+
-                |    Subscriber    |
-                +------------------+
+                 +----------------------+
+                 |      Publisher       |
+                 +----------------------+
+                            │
+                            ▼
+             Generate AES Session Key
+                            │
+                            ▼
+              Encrypt Message (AES)
+                            │
+                            ▼
+            Encrypt AES Key (RSA)
+                            │
+                            ▼
+                 Publish via MQTT
+                            │
+                            ▼
+                ╔════════════════════╗
+                ║    HiveMQ Broker   ║
+                ╚════════════════════╝
+                            │
+                            ▼
+                 Receive Encrypted Data
+                            │
+                            ▼
+            Decrypt AES Key (RSA)
+                            │
+                            ▼
+             Decrypt Message (AES)
+                            │
+                            ▼
+                 +----------------------+
+                 |      Subscriber      |
+                 +----------------------+
 ```
-
----
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|------------|---------|
-| Java | Application Development |
-| Spring Boot | Backend Framework |
-| MQTT | IoT Messaging Protocol |
-| HiveMQ | MQTT Broker |
-| RSA | Secure Key Exchange |
-| AES | Message Encryption |
-| Maven | Dependency Management |
 
 ---
 
@@ -81,9 +94,6 @@ Secure-IoT-Messaging-System
 │
 ├── src/
 │   ├── main/
-│   │   ├── java/
-│   │   └── resources/
-│   │
 │   └── test/
 │
 ├── pom.xml
@@ -93,66 +103,47 @@ Secure-IoT-Messaging-System
 
 ---
 
-## 🔄 Encryption Workflow
+## 🚀 Getting Started
 
-1. Publisher generates a random AES session key.
-2. AES encrypts the message.
-3. RSA encrypts the AES session key.
-4. Publisher sends encrypted data via MQTT.
-5. Subscriber receives the encrypted payload.
-6. Subscriber decrypts the AES key using RSA.
-7. Subscriber decrypts the message using AES.
-
----
-
-## ▶️ Getting Started
-
-### Clone the Repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/harshal-patil01/Secure-IoT-Messaging-System.git
 ```
 
-### Navigate to Project
+### Navigate to the project
 
 ```bash
 cd Secure-IoT-Messaging-System
 ```
 
-### Build using Maven
+### Build the project
 
 ```bash
 mvn clean install
 ```
 
-### Run the Application
+### Run
 
-Start the MQTT broker and execute the Publisher and Subscriber applications.
+Start the HiveMQ MQTT broker and execute the Publisher and Subscriber applications.
 
 ---
 
 ## 📸 Screenshots
 
-Add screenshots here.
-
-Example:
-
-- Publisher Console
-- Subscriber Console
-- Encrypted MQTT Message
-- Decrypted Output
+| Publisher | Subscriber |
+|-----------|------------|
+| *Add publisher console screenshot here* | *Add subscriber console screenshot here* |
 
 ---
 
-## 🎯 Future Enhancements
+## 🌟 Future Enhancements
 
-- Secure File Transfer
-- Digital Signatures
-- Authentication & Authorization
-- Web Dashboard
-- Cloud Deployment
-- Multi-Client Communication
-- AES-256 Key Rotation
+- Multi-client communication
+- Secure file transfer
+- Digital signatures
+- Web dashboard
+- Cloud deployment
 
 ---
 
@@ -160,11 +151,14 @@ Example:
 
 **Harshal Patil**
 
-- GitHub: https://github.com/harshal-patil01
-- LinkedIn: https://www.linkedin.com/in/harshal-patil-b7b305224/
+- 🌐 GitHub: https://github.com/harshal-patil01
+- 💼 LinkedIn: https://www.linkedin.com/in/harshal-patil-b7b305224/
+- 📧 Email: hp24052004@gmail.com
 
 ---
 
-## ⭐ Support
+<p align="center">
 
-If you found this project useful, consider giving it a ⭐ on GitHub.
+⭐ **If you found this project interesting, consider giving it a Star!**
+
+</p>
